@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penyelesaian Soal Kalkulus 1</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .info {
+            font-size: 14px;
+            color: #555;
+        }
+        .soal {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+        .soal-header {
+            background: #f0f0f0;
+            padding: 10px;
+            font-weight: bold;
+            border-left: 4px solid #333;
+            margin-bottom: 15px;
+        }
+        .penyelesaian {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .jawaban {
+            background: #e8f4f8;
+            padding: 10px;
+            border-left: 4px solid #0066cc;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .langkah {
+            margin: 10px 0;
+        }
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 20px auto;
+            display: block;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>kingM</h1>
+        <div class="info">Nilai a = 9</div>
+    </div>
+
+    <div class="soal">
+        <div class="soal-header">SOAL 1: Domain Fungsi</div>
+        <p><strong>Soal:</strong> Tentukan domain dari fungsi \(f(x) = \frac{a}{\sqrt{1-x^2}}\)</p>
+        
+        <div class="penyelesaian">
+            <p>Dengan \(a = 9\), maka \(f(x) = \frac{9}{\sqrt{1-x^2}}\)</p>
+            
+            <p><strong>Syarat fungsi terdefinisi:</strong></p>
+            <div class="langkah">
+                <p>1. Penyebut tidak boleh nol: \(\sqrt{1-x^2} \neq 0\)</p>
+                <p style="margin-left: 20px;">
+                    \(1-x^2 \neq 0\)<br>
+                    \(x^2 \neq 1\)<br>
+                    \(x \neq \pm 1\)
+                </p>
+            </div>
+            
+            <div class="langkah">
+                <p>2. Dalam akar harus non-negatif: \(1-x^2 \geq 0\)</p>
+                <p style="margin-left: 20px;">
+                    \(-x^2 \geq -1\)<br>
+                    \(x^2 \leq 1\)<br>
+                    \(-1 \leq x \leq 1\)
+                </p>
+            </div>
+            
+            <p><strong>Kombinasi kedua syarat:</strong></p>
+            <p style="margin-left: 20px;">
+                Dari syarat 1 dan 2: \(-1 \leq x \leq 1\), tetapi \(x \neq -1\) dan \(x \neq 1\)
+            </p>
+        </div>
+        
+        <div class="jawaban">
+            <strong>Jawaban:</strong> Domain \(f(x) = (-1, 1)\) atau \(\{x \mid -1 < x < 1\}\)
+        </div>
+    </div>
+
+    <div class="soal">
+        <div class="soal-header">SOAL 2: Range Fungsi</div>
+        <p><strong>Soal:</strong> Tentukan range dari fungsi \(g(x) = |x-a|\)</p>
+        
+        <div class="penyelesaian">
+            <p>Dengan \(a = 9\), maka \(g(x) = |x-9|\)</p>
+            
+            <p><strong>Analisis fungsi nilai mutlak:</strong></p>
+            <div class="langkah">
+                <p>Sifat nilai mutlak: \(|x-9| \geq 0\) untuk semua \(x \in \mathbb{R}\)</p>
+                <p style="margin-left: 20px;">
+                    • Nilai minimum = 0 (saat \(x = 9\))<br>
+                    • Nilai maksimum = \(\infty\) (tidak terbatas)
+                </p>
+            </div>
+        </div>
+        
+        <div class="jawaban">
+            <strong>Jawaban:</strong> Range \(g(x) = [0, \infty)\) atau \(\{y \mid y \geq 0\}\)
+        </div>
+    </div>
+
+    <div class="soal">
+        <div class="soal-header">SOAL 3: Komposisi Fungsi</div>
+        <p><strong>Soal:</strong> Diketahui \(f(x) = \frac{ax}{1+x}\) dan \(g(x) = \sqrt{ax}\). Tentukan \((f \circ g)(x)\) dan \((g \circ f)(x)\)</p>
+        
+        <div class="penyelesaian">
+            <p>Dengan \(a = 9\):</p>
+            <p style="margin-left: 20px;">
+                \(f(x) = \frac{9x}{1+x}\)<br>
+                \(g(x) = \sqrt{9x} = 3\sqrt{x}\)
+            </p>
+            
+            <p><strong>a) Mencari \((f \circ g)(x) = f(g(x))\):</strong></p>
+            <div class="langkah">
+                <p>Substitusi \(g(x) = 3\sqrt{x}\) ke dalam \(f(x)\):</p>
+                <p style="margin-left: 20px;">
+                    \((f \circ g)(x) = f(3\sqrt{x})\)<br><br>
+                    \(= \frac{9(3\sqrt{x})}{1 + 3\sqrt{x}}\)<br><br>
+                    \(= \frac{27\sqrt{x}}{1 + 3\sqrt{x}}\)
+                </p>
+            </div>
+            
+            <div class="jawaban">
+                <strong>Jawaban a:</strong> \((f \circ g)(x) = \frac{27\sqrt{x}}{1 + 3\sqrt{x}}\)
+            </div>
+            
+            <p><strong>b) Mencari \((g \circ f)(x) = g(f(x))\):</strong></p>
+            <div class="langkah">
+                <p>Substitusi \(f(x) = \frac{9x}{1+x}\) ke dalam \(g(x)\):</p>
+                <p style="margin-left: 20px;">
+                    \((g \circ f)(x) = g\left(\frac{9x}{1+x}\right)\)<br><br>
+                    \(= \sqrt{9 \cdot \frac{9x}{1+x}}\)<br><br>
+                    \(= \sqrt{\frac{81x}{1+x}}\)<br><br>
+                    \(= \frac{9\sqrt{x}}{\sqrt{1+x}}\)<br><br>
+                    \(= 9\sqrt{\frac{x}{1+x}}\)
+                </p>
+            </div>
+            
+            <div class="jawaban">
+                <strong>Jawaban b:</strong> \((g \circ f)(x) = 9\sqrt{\frac{x}{1+x}}\)
+            </div>
+        </div>
+    </div>
+
+    <div class="soal">
+        <div class="soal-header">SOAL 4: Analisis Fungsi Kuadrat</div>
+        <p><strong>Soal:</strong> Diketahui fungsi \(f(x) = x^2 + ax - 2a^2\)</p>
+        
+        <div class="penyelesaian">
+            <p>Dengan \(a = 9\), maka \(f(x) = x^2 + 9x - 162\)</p>
+            
+            <p><strong>a. Titik potong sumbu X</strong></p>
+            <div class="langkah">
+                <p>Titik potong sumbu X terjadi saat \(f(x) = 0\):</p>
+                <p style="margin-left: 20px;">
+                    \(x^2 + 9x - 162 = 0\)
+                </p>
+                <p>Menggunakan rumus ABC dengan \(a=1, b=9, c=-162\):</p>
+                <p style="margin-left: 20px;">
+                    \(x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}\)<br><br>
+                    \(x = \frac{-9 \pm \sqrt{81 + 648}}{2}\)<br><br>
+                    \(x = \frac{-9 \pm \sqrt{729}}{2}\)<br><br>
+                    \(x = \frac{-9 \pm 27}{2}\)<br><br>
+                    \(x_1 = \frac{-9 + 27}{2} = \frac{18}{2} = 9\)<br><br>
+                    \(x_2 = \frac{-9 - 27}{2} = \frac{-36}{2} = -18\)
+                </p>
+            </div>
+            <div class="jawaban">
+                <strong>Jawaban a:</strong> Titik potong sumbu X: \((9, 0)\) dan \((-18, 0)\)
+            </div>
+            
+            <p><strong>b. Titik potong sumbu Y</strong></p>
+            <div class="langkah">
+                <p>Titik potong sumbu Y terjadi saat \(x = 0\):</p>
+                <p style="margin-left: 20px;">
+                    \(f(0) = 0^2 + 9(0) - 162 = -162\)
+                </p>
+            </div>
+            <div class="jawaban">
+                <strong>Jawaban b:</strong> Titik potong sumbu Y: \((0, -162)\)
+            </div>
+            
+            <p><strong>c. Titik Puncak grafik</strong></p>
+            <div class="langkah">
+                <p>Untuk parabola \(y = ax^2 + bx + c\), titik puncak:</p>
+                <p style="margin-left: 20px;">
+                    \(x_p = -\frac{b}{2a} = -\frac{9}{2(1)} = -\frac{9}{2} = -4.5\)
+                </p>
+                <p>Substitusi \(x = -4.5\) ke fungsi:</p>
+                <p style="margin-left: 20px;">
+                    \(y_p = (-4.5)^2 + 9(-4.5) - 162\)<br><br>
+                    \(y_p = 20.25 - 40.5 - 162\)<br><br>
+                    \(y_p = -182.25\)
+                </p>
+            </div>
+            <div class="jawaban">
+                <strong>Jawaban c:</strong> Titik puncak: \((-4.5, -182.25)\)
+            </div>
+            
+            <p><strong>d. Karakteristik grafik</strong></p>
+            <div class="langkah">
+                <p><strong>Informasi grafik parabola:</strong></p>
+                <p style="margin-left: 20px;">
+                    • Bentuk: Parabola membuka ke atas (karena koefisien \(x^2 > 0\))<br>
+                    • Titik puncak (minimum): \((-4.5, -182.25)\)<br>
+                    • Titik potong sumbu X: \((-18, 0)\) dan \((9, 0)\)<br>
+                    • Titik potong sumbu Y: \((0, -162)\)<br>
+                    • Sumbu simetri: \(x = -4.5\)
+                </p>
+            </div>
+            <div class="jawaban">
+                <strong>Jawaban d:</strong> Grafik berbentuk parabola dengan karakteristik seperti di atas
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p><strong>Grafik fungsi f(x) = x² + 9x - 162:</strong></p>
+                <canvas id="graphCanvas" width="600" height="500" style="border: 1px solid #ddd; display: block; margin: 20px auto; background: white;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-print" style="text-align: center; margin-top: 40px; padding: 20px; background: #f5f5f5; border-radius: 5px;">
+        <button onclick="window.print()">📄 Cetak / Simpan sebagai PDF</button>
+        <p style="color: #666; margin-top: 10px;">kingM</p>
+    </div>
+
+    <script>
+        // Menggambar grafik parabola
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+        const width = canvas.width;
+        const height = canvas.height;
+        
+        // Pengaturan skala
+        const xMin = -25, xMax = 15;
+        const yMin = -200, yMax = 50;
+        const xScale = width / (xMax - xMin);
+        const yScale = height / (yMax - yMin);
+        
+        // Fungsi untuk mengkonversi koordinat matematika ke koordinat canvas
+        function toCanvasX(x) {
+            return (x - xMin) * xScale;
+        }
+        
+        function toCanvasY(y) {
+            return height - (y - yMin) * yScale;
+        }
+        
+        // Fungsi kuadrat
+        function f(x) {
+            return x * x + 9 * x - 162;
+        }
+        
+        // Gambar grid
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.lineWidth = 0.5;
+        
+        // Grid vertikal
+        for (let x = Math.ceil(xMin); x <= xMax; x += 5) {
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(x), 0);
+            ctx.lineTo(toCanvasX(x), height);
+            ctx.stroke();
+        }
+        
+        // Grid horizontal
+        for (let y = Math.ceil(yMin); y <= yMax; y += 25) {
+            ctx.beginPath();
+            ctx.moveTo(0, toCanvasY(y));
+            ctx.lineTo(width, toCanvasY(y));
+            ctx.stroke();
+        }
+        
+        // Gambar sumbu X dan Y
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 2;
+        
+        // Sumbu X (y=0)
+        ctx.beginPath();
+        ctx.moveTo(0, toCanvasY(0));
+        ctx.lineTo(width, toCanvasY(0));
+        ctx.stroke();
+        
+        // Sumbu Y (x=0)
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(0), 0);
+        ctx.lineTo(toCanvasX(0), height);
+        ctx.stroke();
+        
+        // Label sumbu
+        ctx.fillStyle = '#000';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'center';
+        
+        // Label X
+        for (let x = -20; x <= 10; x += 5) {
+            if (x !== 0) {
+                ctx.fillText(x, toCanvasX(x), toCanvasY(0) + 15);
+            }
+        }
+        
+        // Label Y
+        ctx.textAlign = 'right';
+        for (let y = -175; y <= 25; y += 25) {
+            if (y !== 0) {
+                ctx.fillText(y, toCanvasX(0) - 5, toCanvasY(y) + 5);
+            }
+        }
+        
+        // Label origin
+        ctx.fillText('0', toCanvasX(0) - 10, toCanvasY(0) + 15);
+        
+        // Gambar parabola
+        ctx.strokeStyle = '#0066cc';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        
+        let firstPoint = true;
+        for (let x = xMin; x <= xMax; x += 0.1) {
+            const y = f(x);
+            const canvasX = toCanvasX(x);
+            const canvasY = toCanvasY(y);
+            
+            if (firstPoint) {
+                ctx.moveTo(canvasX, canvasY);
+                firstPoint = false;
+            } else {
+                ctx.lineTo(canvasX, canvasY);
+            }
+        }
+        ctx.stroke();
+        
+        // Tandai titik-titik penting
+        function drawPoint(x, y, color, label) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(toCanvasX(x), toCanvasY(y), 5, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            
+            // Label
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 11px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(label, toCanvasX(x) + 8, toCanvasY(y) - 8);
+        }
+        
+        // Titik potong sumbu X
+        drawPoint(-18, 0, '#ff0000', '(-18, 0)');
+        drawPoint(9, 0, '#ff0000', '(9, 0)');
+        
+        // Titik potong sumbu Y
+        drawPoint(0, -162, '#00cc00', '(0, -162)');
+        
+        // Titik puncak
+        drawPoint(-4.5, -182.25, '#ff6600', '(-4.5, -182.25)');
+        
+        // Judul grafik
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold 14px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Grafik f(x) = x² + 9x - 162', width / 2, 20);
+        
+        // Legenda
+        ctx.font = '11px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ff0000';
+        ctx.fillText('● Titik potong sumbu X', 10, height - 60);
+        ctx.fillStyle = '#00cc00';
+        ctx.fillText('● Titik potong sumbu Y', 10, height - 45);
+        ctx.fillStyle = '#ff6600';
+        ctx.fillText('● Titik puncak (minimum)', 10, height - 30);
+        ctx.fillStyle = '#0066cc';
+        ctx.fillText('— Kurva parabola', 10, height - 15);
+    </script>
+
+</body>
+</html>
